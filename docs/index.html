@@ -36,6 +36,7 @@
         .select-keep { background-color: #4da6ff !important; color: white !important; font-weight: 700; border-color: #0066cc; }
         .select-coop { background-color: #9b59b6 !important; color: white !important; font-weight: 700; border-color: #8e44ad; }
         .select-finished { background-color: #6c757d !important; color: white !important; font-weight: 700; border-color: #5a6268; }
+        .select-coffin { background-color: #3b2a20 !important; color: #e8d8c8 !important; font-weight: 700; border-color: #2a1d16; }
         .steam-img-container { width: 120px; height: 56px; overflow: hidden; border-radius: 6px; background-color: #1a1a1a; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3); }
         .steam-thumbnail { width: 100%; height: auto; object-fit: cover; }
         .discount-badge { background-color: #4c6b22; color: #a4d007; font-weight: 700; padding: 2px 6px; border-radius: 4px; font-size: 0.85rem; margin-left: 5px; }
@@ -117,7 +118,7 @@
                 <div id="liveStatus" class="col-12 text-end fw-bold"></div>
             </div>
             <div class="ai-rec mb-3">
-                <div class="filter-label">🤖 AI 추천 <span class="hint">원하는 느낌을 말하면 목록 안에서 골라줘요 (이미 한 게임은 빼고)</span></div>
+                <div class="filter-label">🤖 AI 추천 <span class="hint">원하는 느낌을 말하면 목록 안에서 골라줘요 (이미 한 게임·관짝은 빼고)</span></div>
                 <div class="input-group">
                     <input id="recInput" type="text" class="form-control" maxlength="200" placeholder="예: 친구 3명이랑 2시간 안에 끝나는 무서운 게임" onkeydown="if (event.key === 'Enter' && !event.isComposing) askRecommend()">
                     <button id="recBtn" class="btn btn-rec" onclick="askRecommend()">추천받기</button>
@@ -139,6 +140,7 @@
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="일단 킵" checked onchange="applyFilters()"><label class="form-check-label fw-bold text-primary">일단 킵</label></div>
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="협동" checked onchange="applyFilters()"><label class="form-check-label fw-bold" style="color:#9b59b6;">협동</label></div>
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="한 게임" onchange="applyFilters()"><label class="form-check-label fw-bold text-secondary" style="text-decoration: line-through;">한 게임</label></div>
+                        <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="관짝" onchange="applyFilters()"><label class="form-check-label fw-bold" style="color:#a0785a;">⚰️ 관짝</label></div>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -176,7 +178,7 @@
     <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
     <script src="config.js"></script>
     <script>
-        const CATEGORIES = ['게임', '공겜', '할 게임', '일단 킵', '협동', '한 게임'];
+        const CATEGORIES = ['게임', '공겜', '할 게임', '일단 킵', '협동', '한 게임', '관짝'];
         const GENRES = ['액션', '어드벤처', 'RPG', '로그라이크', '전략', '시뮬레이션', '퍼즐', '공포', '생존', '슈팅',
             '플랫포머', '레이싱', '스포츠', '리듬', '격투', '샌드박스', '파티', '추리', '비주얼노벨', '카드', '방치형', '오픈월드', '힐링', '턴제'];
         const GENRE_ICON = {
@@ -202,6 +204,7 @@
         // CSV의 카테고리 표기('할게임', '일단킵' 등)를 필터 값으로 맞춤
         function normalizeCategory(c) {
             const s = String(c || '').replace(/\s/g, '');
+            if (s.includes('관짝')) return '관짝';
             if (s.includes('한게임')) return '한 게임';
             if (s.includes('할')) return '할 게임';
             if (s.includes('킵')) return '일단 킵';
@@ -349,11 +352,12 @@
 
         function updateSelectColor(selectElement) {
             const val = selectElement.value;
-            selectElement.classList.remove('select-halgame', 'select-keep', 'select-coop', 'select-finished');
+            selectElement.classList.remove('select-halgame', 'select-keep', 'select-coop', 'select-finished', 'select-coffin');
             if (val === '할 게임') selectElement.classList.add('select-halgame');
             else if (val === '일단 킵') selectElement.classList.add('select-keep');
             else if (val === '협동') selectElement.classList.add('select-coop');
             else if (val === '한 게임') selectElement.classList.add('select-finished');
+            else if (val === '관짝') selectElement.classList.add('select-coffin');
         }
 
         function renderChips() {

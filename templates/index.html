@@ -91,6 +91,7 @@
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="일단 킵" checked onchange="applyFilters()"><label class="form-check-label fw-bold text-primary">일단 킵</label></div>
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="협동" checked onchange="applyFilters()"><label class="form-check-label fw-bold" style="color:#9b59b6;">협동</label></div>
                         <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="한 게임" onchange="applyFilters()"><label class="form-check-label fw-bold text-secondary" style="text-decoration: line-through;">한 게임</label></div>
+                        <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" value="관짝" onchange="applyFilters()"><label class="form-check-label fw-bold" style="color:#a0785a;">⚰️ 관짝</label></div>
                     </div>
                 </div>
                 <div class="col-md-4">
@@ -133,6 +134,7 @@
                                 <option value="일단 킵" {% if '킵' in game.카테고리 %}selected{% endif %}>일단 킵</option>
                                 <option value="협동" {% if '협동' in game.카테고리 %}selected{% endif %}>협동</option>
                                 <option value="한 게임" {% if '한' in game.카테고리 %}selected{% endif %}>한 게임</option>
+                                <option value="관짝" {% if '관짝' in game.카테고리 %}selected{% endif %}>관짝</option>
                             </select>
                         </td>
                         <td><a href="{{ game.게시글링크 }}" target="_blank" rel="noopener noreferrer" class="game-title">{{ game.글제목 }}</a></td>

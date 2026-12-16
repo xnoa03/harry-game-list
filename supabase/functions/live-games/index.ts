@@ -353,7 +353,7 @@ async function recommend(query: string, known: Record<string, string>[]) {
     if (!id || seen.has(id)) continue;
     seen.add(id);
     const category = String(cat.get(link) ?? g['카테고리']);
-    if (category.replace(/\s/g, '').includes('한게임')) continue;  // 이미 한 게임은 제외
+    if (/한게임|관짝/.test(category.replace(/\s/g, ''))) continue;  // 이미 한 게임·관짝은 제외
     const a: any = ai.get(link) ?? {};
     const v = (x: unknown) => (x && x !== '-' ? String(x).slice(0, 40) : '');
     lines.push([id, g['게임이름'], category, (a.genres ?? []).join('/'), a.summary ?? '', v(g['플레이타임']), v(g['가격']), v(g['유저평가']), v(g['게임패스'])].join(' | '));
